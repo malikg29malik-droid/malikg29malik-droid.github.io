@@ -1,454 +1,596 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="doi_icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doi — рисование и графический редактор: рисуй и украшай</title>
-    <meta name="description" content="Doi — минималистичный графический редактор и рисовалка с виртуальной галереей. Создавай, украшай и ухаживай за своими картинами. Скачивай в RuStore.">
-    <meta name="keywords" content="рисовалка, приложение для рисования Android, приложение для рисования на Android, приложение для рисования для Android, графический редактор, рисовалка для телефона, рисовалка для планшета, рисовалка для Android, приложение для рисования, рисование, художник, карандаш, ручка, искусство, графический редактор, минималистичный редактор, виртуальная галерея">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doi — рисовалка с виртуальной галереей для Android. Скачать бесплатно</title>
+<meta name="description" content="Doi — минималистичный редактор для Android: множество кистей и виртуальная галерея, где твои картины висят на стенах. Скачать бесплатно в RuStore.">
+<link rel="canonical" href="https://malikg29malik-droid.github.io/">
+<link rel="icon" type="image/png" href="doi_icon.png">
 
-    <!-- Open Graph (для соцсетей) -->
-    <meta property="og:title" content="Doi — рисование и графический редактор: рисуй и украшай">
-    <meta property="og:description" content="Рисуй, украшай, ухаживай за своими картинами. Виртуальная галерея с эффектом реальности и минималистичным редактором.">
-    <meta property="og:image" content="https://malikg29malik-droid.github.io/preview.jpg">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://malikg29malik-droid.github.io/">
-    <meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://malikg29malik-droid.github.io/">
+<meta property="og:site_name" content="Doi">
+<meta property="og:title" content="Doi — рисовалка, в которой твои картины висят в галерее">
+<meta property="og:description" content="Минималистичный редактор для Android и виртуальная галерея: рисуй, вешай работы на стену, ухаживай за ними. Бесплатно.">
+<meta property="og:image" content="https://malikg29malik-droid.github.io/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f5">
 
-	<title>Doi - рисование и графический редактор</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #faf8f5;
-            --card-bg: #ffffff;
-            --text-main: #2d2a26;
-            --text-muted: #6e6861;
-            --accent: #d97736;
-            --accent-hover: #c46529;
-            --border: #ede8e1;
-            --radius: 16px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Doi",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Android",
+  "description": "Минималистичный графический редактор для Android с виртуальной галереей: множество кистей, работы висят на стенах виртуального зала.",
+  "url": "https://malikg29malik-droid.github.io/",
+  "downloadUrl": "https://www.rustore.ru/catalog/app/com.malik.apphome",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+}
+</script>
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            padding-bottom: 70px;
-            scroll-behavior: smooth;
-        }
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf8f5;--bg-alt:#f5f0e9;--card:#fff;
+  --ink:#2d2a26;--muted:#6e6861;
+  --accent:#d97736;--accent-dark:#b95f24;--accent-soft:#fbece0;
+  --border:#eae3da;--radius:20px;
+  --shadow:0 8px 30px rgba(45,42,38,.07);
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+section{scroll-margin-top:84px}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:999;background:#fff;padding:10px 16px;border-radius:10px}
 
-        .container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:17px 30px;border-radius:999px;text-decoration:none;border:1px solid transparent;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 10px 24px rgba(217,119,54,.28);cursor:pointer;text-align:center}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 14px 30px rgba(217,119,54,.34)}
+.btn:active{transform:translateY(0);box-shadow:0 6px 16px rgba(217,119,54,.28)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--border);box-shadow:none}
+.btn--ghost:hover{background:#fff;border-color:#dccfbf;color:var(--ink);box-shadow:var(--shadow);transform:translateY(-2px)}
+.btn--sm{padding:12px 20px;font-size:14px;box-shadow:0 6px 16px rgba(217,119,54,.22)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-        /* Header */
-        header {
-            padding: 24px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(250,248,245,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.site-header.is-stuck{border-bottom-color:var(--border);box-shadow:0 4px 20px rgba(45,42,38,.05)}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand__icon{width:42px;height:42px;border-radius:12px;object-fit:cover;background:var(--accent-soft);box-shadow:0 4px 12px rgba(45,42,38,.12)}
+.brand__name{font-size:19px;font-weight:700;letter-spacing:-.4px}
+.brand__tag{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.2;letter-spacing:0}
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+/* ---------- hero ---------- */
+.hero{padding:44px 0 60px;display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.pill__dot{width:7px;height:7px;border-radius:50%;background:#5c9e6a;box-shadow:0 0 0 3px rgba(92,158,106,.16)}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-1.6px;font-weight:700;margin-bottom:20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -.28em 0 var(--accent-soft)}
+.hero__lead{font-size:17.5px;color:var(--muted);max-width:560px;margin-bottom:28px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.hero__micro{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);list-style:none}
+.hero__micro li{display:inline-flex;align-items:center;gap:6px}
+.hero__micro svg{width:15px;height:15px;color:#5c9e6a}
 
-        .app-icon-sm {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            object-fit: cover;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
+.hero__visual{position:relative;display:flex;justify-content:center}
+.phone{width:262px;max-width:76vw;aspect-ratio:9/19;background:#22201e;border-radius:38px;padding:9px;position:relative;
+  box-shadow:0 30px 60px -22px rgba(45,42,38,.45),0 0 0 1px rgba(0,0,0,.06)}
+.phone__screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f7f0e6}
+.phone__shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.phone__notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:72px;height:7px;background:#22201e;border-radius:99px;z-index:3;opacity:.45}
+.phone__fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:26px 18px;background:linear-gradient(170deg,#fdf7ee,#f0e3d2)}
+.phone__fallback span{height:9px;border-radius:99px;background:#e0cdb8}
+.phone__fallback span:nth-child(2){width:70%}
+.phone__fallback span:nth-child(3){width:45%}
+.phone__fallback b{display:block;font-size:13px;color:#b08c68;font-weight:600;letter-spacing:.02em}
 
-        .app-title-sm {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
+.chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);z-index:4;white-space:nowrap}
+.chip svg{width:15px;height:15px;color:var(--accent)}
+.chip--1{top:13%;left:-12%}
+.chip--2{bottom:17%;right:-10%}
+@media (max-width:1000px){.chip{display:none}}
 
-        .btn {
-            background-color: var(--text-main);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            white-space: nowrap;
-            border: none;
-            cursor: pointer;
-        }
+/* ---------- proof strip ---------- */
+.proof{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0}
+.proof__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 24px}
+.proof__item{display:flex;gap:11px;align-items:flex-start}
+.proof__item .ico{width:19px;height:19px;color:var(--accent);margin-top:2px}
+.proof__item b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.1px}
+.proof__item span{font-size:13px;color:var(--muted);line-height:1.45}
 
-        .btn:hover {
-            background-color: var(--accent);
-            transform: translateY(-2px);
-        }
+/* ---------- sections ---------- */
+.section{padding:74px 0}
+.section--alt{background:var(--bg-alt)}
+.sec-head{max-width:700px;margin:0 auto 44px;text-align:center}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.sec-head h2{font-size:clamp(25px,3.3vw,37px);line-height:1.15;letter-spacing:-1px;margin-bottom:14px;text-wrap:balance}
+.sec-head p{color:var(--muted);font-size:17px}
 
-        .btn.rustore-badge {
-            background-color: var(--accent);
-        }
-        .btn.rustore-badge:hover {
-            background-color: var(--accent-hover);
-        }
+/* ---------- gallery feature ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1.12fr;gap:46px;align-items:center}
+.gallery h2{font-size:clamp(25px,3.2vw,36px);line-height:1.15;letter-spacing:-1px;margin-bottom:16px;text-wrap:balance}
+.gallery > div > p{color:var(--muted);font-size:17px;margin-bottom:26px}
+.check-list{list-style:none;display:grid;gap:18px}
+.check-list li{display:flex;gap:14px}
+.check-list .ico{width:20px;height:20px;color:var(--accent);margin-top:3px}
+.check-list b{display:block;font-size:15.5px;margin-bottom:2px}
+.check-list span{font-size:14.5px;color:var(--muted);line-height:1.5}
+.wall{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:var(--shadow);background:#efe3d3}
 
-        /* Hero Section */
-        .hero {
-            padding: 40px 0 60px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
-            align-items: center;
-        }
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.step__num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:15px}
+.step h3{font-size:16.5px;margin-bottom:6px;letter-spacing:-.2px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.55}
 
-        .hero-content h1 {
-            font-size: clamp(30px, 3.5vw, 40px);
-            line-height: 1.2;
-            font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card__icon{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.card__icon .ico{width:20px;height:20px}
+.card h3{font-size:16px;margin-bottom:6px;letter-spacing:-.2px}
+.card p{font-size:14.5px;color:var(--muted);line-height:1.55}
 
-        .hero-content h1 span {
-            color: var(--accent);
-        }
+/* ---------- faq ---------- */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:0 20px;transition:border-color .2s}
+.faq details[open]{border-color:#e2d4c2}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:16px;align-items:center;letter-spacing:-.1px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq p{padding-bottom:18px;color:var(--muted);font-size:15px;line-height:1.6}
+.faq p + p{padding-top:0}
+.faq a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(217,119,54,.35)}
+.faq a:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark)}
 
-        /* Компактная сетка преимуществ */
-        .features-mini-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
+/* ---------- final cta ---------- */
+.final{background:linear-gradient(160deg,#fff 0%,#fbf3ea 100%);border:1px solid var(--border);border-radius:28px;padding:56px 24px;text-align:center;box-shadow:var(--shadow)}
+.final h2{font-size:clamp(25px,3.2vw,36px);line-height:1.15;letter-spacing:-1px;margin-bottom:14px;text-wrap:balance}
+.final p{color:var(--muted);font-size:17px;max-width:560px;margin:0 auto 30px}
+.final__actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:26px}
+.direct{max-width:600px;margin:0 auto;padding-top:22px;border-top:1px solid var(--border)}
+.direct__line{font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.direct a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(217,119,54,.35)}
+.direct a:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark)}
+.direct__note{font-size:12.5px;color:var(--muted);opacity:.85;line-height:1.5}
 
-        .feature-mini-card {
-            background: var(--card-bg);
-            padding: 16px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            transition: transform 0.2s ease;
-        }
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--border);padding:36px 0 30px;color:var(--muted);font-size:14px}
+.site-footer__inner{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.site-footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
+.site-footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
-        .feature-mini-card:hover {
-            transform: translateY(-2px);
-        }
+/* ---------- sticky mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:10px 16px;display:none;transform:translateY(110%);transition:transform .3s ease;box-shadow:0 -6px 24px rgba(45,42,38,.07)}
+.sticky.is-visible{transform:none}
+.sticky .btn{width:100%}
+.sticky__note{display:block;text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px}
+@media (max-width:860px){.sticky{display:block}.has-sticky{padding-bottom:86px}}
 
-        .feature-mini-icon {
-            font-size: 20px;
-            margin-bottom: 6px;
-            display: inline-block;
-        }
-
-        .feature-mini-card h3 {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: var(--text-main);
-        }
-
-        .feature-mini-card p {
-            color: var(--text-muted);
-            font-size: 12px;
-            line-height: 1.4;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-
-        /* Mockup / Phone frame */
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-        }
-
-        .phone-mockup {
-            width: 100%;
-            max-width: 220px;
-            height: 450px;
-            background: #1a1a1a;
-            border-radius: 30px;
-            padding: 3px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-            position: relative;
-            border: 3px solid #333;
-        }
-
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            background: #faf8f5;
-            border-radius: 22px;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .phone-screen img {
-            width: 98%;
-            height: 99%;
-            object-fit: contain;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        /* Footer CTA */
-        .cta-footer {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 32px;
-            padding: 50px 20px;
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .cta-footer h2 {
-            font-size: clamp(24px, 3vw, 32px);
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-
-        .cta-footer p {
-            color: var(--text-muted);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto 32px;
-        }
-
-        /* Блок под последней кнопкой */
-        .direct-link-container {
-            margin-top: 14px;
-        }
-
-        .direct-link-text {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .direct-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .direct-link:hover {
-            color: var(--accent-hover);
-            text-decoration: underline;
-        }
-
-        /* Плавающая нижняя панель для мобильных устройств */
-        .mobile-sticky-cta {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 12px 20px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
-            border-top: 1px solid var(--border);
-            z-index: 1000;
-            text-align: center;
-        }
-
-        .mobile-sticky-cta .btn {
-            width: 100%;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px 0;
-            color: var(--text-muted);
-            font-size: 14px;
-            border-top: 1px solid var(--border);
-        }
-
-        .mail {
-            text-decoration: none;
-            color: inherit;
-            transition: text-decoration 0.2s ease;
-        }
-
-        .mail:hover {
-            text-decoration: underline;
-        }
-
-        /* Адаптивность для планшетов и мобильных */
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 30px 0 50px;
-                gap: 30px;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .features-mini-grid {
-                text-align: center;
-            }
-            .phone-mockup {
-                max-width: 200px;
-                height: 410px;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .features-mini-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .cta-footer {
-                padding: 35px 20px;
-            }
-            .mobile-sticky-cta {
-                display: block;
-            }
-        }
-    </style>
-	<!-- Yandex.Metrika counter -->
+/* ---------- adaptivity ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:30px 0 48px;gap:38px}
+  .hero__lead{margin-left:auto;margin-right:auto}
+  .hero__actions,.hero__micro{justify-content:center}
+  .gallery{grid-template-columns:1fr;gap:34px}
+  .gallery > div{text-align:center}
+  .check-list{text-align:left;max-width:520px;margin:0 auto}
+  .phone{width:236px}
+}
+@media (max-width:600px){
+  .section{padding:56px 0}
+  .final{padding:40px 18px;border-radius:22px}
+  .btn{width:100%;padding:16px 24px}
+  .btn--sm{width:auto}
+  .brand__tag{display:none}
+  h1{letter-spacing:-1.1px}
+}
+@media (max-width:380px){
+  .btn--sm{padding:11px 16px;font-size:12.5px}
+  .brand__name{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        for (var j=0; j<document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113392355', 'ym');
-
     ym(113392355, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/113392355" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body class="has-sticky">
+<a class="skip" href="#main">Перейти к содержанию</a>
 
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <div class="logo-area">
-                <img src="doi_icon.png" alt="Doi Icon" class="app-icon-sm" onerror="this.src='https://via.placeholder.com/48'">
-                <span class="app-title-sm">Doi</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l4.5-4.5 3 3L15.5 9 21 14.5"/><circle cx="8.5" cy="8" r="1.3"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M15 3l6 6-8 8H7v-6l8-8z"/><path d="M7 17c0 2-1.5 3-4 4 1-2.5 1-4 1-6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13h5l-1 9 8-11h-5l1-9z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-free" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#" aria-label="Doi — на главную">
+      <img class="brand__icon" src="doi_icon.png" alt="" width="42" height="42" onerror="this.style.visibility='hidden'">
+      <span>
+        <span class="brand__name">Doi</span>
+        <span class="brand__tag">рисовалка с галереей</span>
+      </span>
+    </a>
+    <a class="btn btn--sm" href="https://www.rustore.ru/catalog/app/com.malik.apphome" target="_blank" rel="noopener" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">
+      Скачать бесплатно
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="hero">
+      <div class="hero__content">
+        <span class="pill"><span class="pill__dot" aria-hidden="true"></span>Бесплатно · Android · RuStore</span>
+        <h1>Нарисуй картину — и повесь её в <em>своей галерее</em></h1>
+        <p class="hero__lead">Doi — минималистичный редактор для Android, в котором готовые работы не оседают в «Загрузках», а висят на стенах виртуального зала. Смахни паутину с рамы, поправь перекосившуюся картину — и почувствуй, что искусство действительно твоё.</p>
+
+        <div class="hero__actions">
+          <a class="btn" href="https://www.rustore.ru/catalog/app/com.malik.apphome" target="_blank" rel="noopener" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">
+            Скачать в RuStore
+          </a>
+          <a class="btn btn--ghost" href="#gallery">Как выглядит галерея</a>
+        </div>
+
+        <ul class="hero__micro">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Скачивание бесплатное</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Понятно без инструкций</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Не тормозит на слабом телефоне</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__fallback" aria-hidden="true">
+              <b>Твоя галерея</b>
+              <span></span><span></span><span></span>
             </div>
-            <a href="#download-section" class="btn rustore-badge">Скачать бесплатно</a>
-        </header>
+            <img class="phone__shot" src="preview.jpg" alt="Экран приложения Doi: виртуальная галерея с картинами" fetchpriority="high" onerror="this.remove()">
+            <div class="phone__notch" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="chip chip--1"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>Смахни паутину</div>
+        <div class="chip chip--2"><svg class="ico" aria-hidden="true"><use href="#i-frame"/></svg>Поправь раму</div>
+      </div>
+    </section>
+  </div>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Doi - не просто рисовалка, а <span>художественная мастерская с дополненной реальностью</span></h1>
-
-                <!-- Блоки преимуществ -->
-                <div class="features-mini-grid">
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">✨</div>
-                        <h3>Оригинальность дизайна</h3>
-                        <p>Привлекательность и выделение на фоне конкурентов-рисовалок.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">🏛️</div>
-                        <h3>Погружение в искусство</h3>
-                        <p>Ощущение реальности — этого нет даже у других рисовалок.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">🧹</div>
-                        <h3>Действия из реальности</h3>
-                        <p>Смахни паутину, поправь кривую картину — добивающее преимущество над другими рисовалками.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">🖌️</div>
-                        <h3>Множество кистей</h3>
-                        <p>Огромный выбор разных кистей, в особенности уникальных, эксклюзивных кистей, которых нет у других рисовалок.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">🌿</div>
-                        <h3>Простота и минимализм</h3>
-                        <p>Полное погружение и абсолютная сосредоточенность.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">🎯</div>
-                        <h3>Никаких лишних кнопок</h3>
-                        <p>Интерфейс настолько понятный, что разберется даже бабушка.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">⚡</div>
-                        <h3>Скорость работы</h3>
-                        <p>Высокая оптимизация — потянет даже слабый смартфон.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon">💾</div>
-                        <h3>Сохранение картин</h3>
-                        <p>Возможность сохранения работ на устройство — оставь память об искусстве.</p>
-                    </div>
-                </div>
-
-                <div class="hero-buttons">
-                    <a href="#download-section" class="btn rustore-badge">
-                        <span>Скачать бесплатно</span>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="phone-mockup">
-                    <div class="phone-screen">
-                        <img src="preview.jpg" alt="Doi App Screenshot" onerror="this.src='https://via.placeholder.com/1080x1920/faf8f5/d97736?text=Doi+App+Preview'">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-		<section class="cta-footer" id="download-section">
-            <h2>Начни свое творческое путешествие</h2>
-            <p>Скачивай Doi прямо сейчас и замени свои скучные минуты на впечатляющие и незабываемые минуты жизни!</p>
-            
-            <!-- Кнопка RuStore с отслеживанием -->
-            <a href="https://www.rustore.ru/catalog/app/com.malik.apphome"
- target="_blank" class="btn rustore-badge" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">Скачать в RuStore</a>
-            
-            <div class="direct-link-container">
-                <span class="direct-link-text">Нет RuStore? 
-                    <!-- Прямая ссылка с отслеживанием -->
-                    <a href="https://drive.google.com/file/d/1qjQvvkff_zFXt9kdUkb8RAaWT4GyM0yN/view?usp=drive_link"
- target="_blank" class="direct-link" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">Скачать по прямой ссылке</a>
-                </span>
-            </div>
-        </section>
-        
-        <footer>
-            <b>Почта: </b><a href="mailto:malik.gazetdinot@gmail.com" class="mail">malik.gazetdinot@gmail.com</a>
-        </footer>
+  <div class="proof">
+    <div class="container proof__grid">
+      <div class="proof__item">
+        <svg class="ico" aria-hidden="true"><use href="#i-free"/></svg>
+        <div><b>Бесплатно</b><span>Без оплаты за рисование</span></div>
+      </div>
+      <div class="proof__item">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+        <div><b>Для Android</b><span>Ставится из RuStore</span></div>
+      </div>
+      <div class="proof__item">
+        <svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>
+        <div><b>Работает на слабых</b><span>Высокая оптимизация</span></div>
+      </div>
+      <div class="proof__item">
+        <svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>
+        <div><b>Работы сохраняются</b><span>Картину можно забрать на телефон</span></div>
+      </div>
     </div>
+  </div>
 
+  <!-- ================= ГЛАВНЫЙ ДИФФЕРЕНЦИАТОР ================= -->
+  <section class="section" id="gallery">
+    <div class="container gallery">
+      <div>
+        <span class="eyebrow">Виртуальная галерея</span>
+        <h2>Картины не теряются в «Загрузках» — они висят на стене</h2>
+        <p>В Doi у готовой работы есть место. Рисунок отправляется в виртуальный зал — и ведёт себя как настоящая картина в настоящем музее.</p>
+        <ul class="check-list">
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>
+            <div><b>Смахни паутину</b><span>Галерея живёт: за картинами нужно следить, как за настоящими — иначе они покрываются пылью.</span></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-frame"/></svg>
+            <div><b>Поправь перекосившуюся раму</b><span>Пара движений — и картина снова висит ровно, а зал выглядит как зал.</span></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <div><b>Пройдись вдоль своих работ</b><span>Ощущение реального пространства, а не папки с файлами. Такого не даёт ни одна обычная рисовалка.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <svg class="wall" viewBox="0 0 640 440" role="img" aria-label="Виртуальная галерея Doi: три картины на стене зала, одна висит криво">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6efe4"/><stop offset="1" stop-color="#e7d9c7"/>
+            </linearGradient>
+            <radialGradient id="lightGrad" cx=".5" cy="0" r=".9">
+              <stop offset="0" stop-color="#fffdf8" stop-opacity=".95"/><stop offset="1" stop-color="#fffdf8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="artA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4c08a"/><stop offset="1" stop-color="#d9793a"/>
+            </linearGradient>
+            <linearGradient id="artB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a8ccc5"/><stop offset="1" stop-color="#43706b"/>
+            </linearGradient>
+            <linearGradient id="artC" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6c3d4"/><stop offset="1" stop-color="#a86b8a"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="440" fill="url(#wallGrad)"/>
+          <rect width="640" height="440" fill="url(#lightGrad)"/>
+          <ellipse cx="320" cy="418" rx="290" ry="24" fill="#c9b6a0" opacity=".32"/>
+          <g>
+            <rect x="62" y="96" width="216" height="164" rx="3" fill="#b98d5e"/>
+            <rect x="70" y="104" width="200" height="148" rx="2" fill="url(#artA)"/>
+            <circle cx="142" cy="158" r="26" fill="#fff4e2" opacity=".85"/>
+            <path d="M70 220c30-26 56-14 82-30s50-10 74 6v56H70z" fill="#7a4423" opacity=".5"/>
+            <path d="M70 236c26-14 48-6 70-18s56-8 86 8v26H70z" fill="#5c3119" opacity=".42"/>
+          </g>
+          <g transform="rotate(3.5 424 190)">
+            <rect x="330" y="70" width="150" height="196" rx="3" fill="#cfae86"/>
+            <rect x="338" y="78" width="134" height="180" rx="2" fill="url(#artB)"/>
+            <path d="M360 220c18-46 26-70 46-88 16 26 26 56 40 88z" fill="#2f5a55" opacity=".68"/>
+            <circle cx="450" cy="116" r="11" fill="#f3f8f2" opacity=".8"/>
+          </g>
+          <g>
+            <rect x="520" y="126" width="92" height="92" rx="3" fill="#bfa07c"/>
+            <rect x="527" y="133" width="78" height="78" rx="2" fill="url(#artC)"/>
+            <path d="M527 190c14-18 26-8 40-20s24-6 38 4v37h-78z" fill="#7a4a63" opacity=".55"/>
+          </g>
+          <g stroke="#cbb9a4" stroke-width="1" fill="none" opacity=".55">
+            <path d="M0 0l96 26M0 0l64 62M0 0l26 96"/>
+            <path d="M20 2c9 10 14 22 16 34M38 4c7 13 9 27 8 40" opacity=".8"/>
+          </g>
+          <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".85">
+            <path d="M0 0l96 26M0 0l64 62M0 0l26 96"/>
+            <path d="M34 3c14 12 20 26 22 42M60 6c10 16 12 34 10 52" opacity=".7"/>
+          </g>
+          <circle cx="180" cy="60" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="300" cy="330" r="2.5" fill="#fff" opacity=".5"/>
+          <circle cx="500" cy="300" r="2" fill="#fff" opacity=".6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Три шага</span>
+        <h2>От чистого холста до картины на стене</h2>
+        <p>Ни регистрации, ни настроек, ни обучающих экранов.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3>Открой холст</h3>
+          <p>Запускаешь Doi — сразу видишь холст и кисти. Всё нужное под рукой, лишнего нет.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3>Нарисуй что угодно</h3>
+          <p>Пять минут в метро или большой вечерний рисунок — приложение не торопит и не мешает.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3>Повесь в галерею</h3>
+          <p>Готовая работа уходит на стену виртуального зала. И её всегда можно сохранить на телефон.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ВОЗМОЖНОСТИ ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Что внутри</span>
+        <h2>Всё для рисования — и ничего лишнего</h2>
+        <p>Редактор собран вокруг одной идеи: чтобы ничего не стояло между тобой и картиной.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-brush"/></svg></div>
+          <h3>Кисти под настроение</h3>
+          <p>Классические и необычные — в том числе авторские, которых ты не встретишь в других редакторах.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-frame"/></svg></div>
+          <h3>Галерея вместо папки</h3>
+          <p>Работы не валяются в файлах, а живут в собственном зале — со стенами, рамами и пылью.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
+          <h3>Понятно с первой секунды</h3>
+          <p>Никаких спрятанных меню: открыл — и уже рисуешь. Разберётся даже тот, кто не дружит с техникой.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+          <h3>Не тормозит</h3>
+          <p>Высокая оптимизация: работает даже на слабом смартфоне, где тяжёлые редакторы сдаются.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg></div>
+          <h3>Работа не пропадает</h3>
+          <p>Любую картину можно сохранить на устройство — и оставить себе память о своём искусстве.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg></div>
+          <h3>Живые действия</h3>
+          <p>Смахнуть паутину, выровнять раму, пройтись по залу — галерея реагирует на тебя, как настоящая.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Перед скачиванием</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Doi правда бесплатный?</summary>
+          <p>Да. Скачивание и рисование в Doi бесплатны — чтобы попробовать, ничего платить не нужно.</p>
+        </details>
+        <details>
+          <summary>У меня нет RuStore. Как установить?</summary>
+          <p>Внизу страницы есть прямая ссылка на APK. Android попросит разрешить установку из неизвестного источника — это обычное предупреждение для приложений не из магазина, но включить его придётся вручную в настройках.</p>
+        </details>
+        <details>
+          <summary>Есть версия для iPhone?</summary>
+          <p>Сейчас Doi — приложение для Android.</p>
+        </details>
+        <details>
+          <summary>Потянет ли мой телефон?</summary>
+          <p>Doi сделан с расчётом на слабые устройства: высокая оптимизация и минимум лишнего в интерфейсе. Если телефон тянет обычные приложения — Doi запустится.</p>
+        </details>
+        <details>
+          <summary>Куда деваются готовые картины?</summary>
+          <p>В виртуальную галерею внутри приложения — на стены зала. Любую работу можно дополнительно сохранить на устройство, чтобы она осталась у тебя в памяти телефона.</p>
+        </details>
+        <details>
+          <summary>Я не умею рисовать. Мне подойдёт?</summary>
+          <p>Doi — не экзамен по живописи. Здесь важен сам процесс: несколько минут с кистью, готовая работа и место, куда её повесить. Рисовать «правильно» не нужно.</p>
+        </details>
+        <details>
+          <summary>Что-то не работает или есть вопрос</summary>
+          <p>Напиши на <span><a href="mailto:malik.gazetdinot@gmail.com">malik.gazetdinot@gmail.com</a></span> — отвечает сам разработчик.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФИНАЛЬНЫЙ CTA ================= -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="final">
+        <h2>Твоя первая картина на стене — уже сегодня</h2>
+        <p>Скачай Doi бесплатно и посмотри, каково это — когда рисунки превращаются в коллекцию, а не в список файлов в «Загрузках».</p>
+        <div class="final__actions">
+          <a class="btn" href="https://www.rustore.ru/catalog/app/com.malik.apphome" target="_blank" rel="noopener" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">
+            Скачать в RuStore — бесплатно
+          </a>
+        </div>
+        <div class="direct">
+          <p class="direct__line">Нет RuStore? <a href="Doi.apk" download="Doi.apk" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">Скачать APK напрямую</a></p>
+          <p class="direct__note">Файл начнёт скачиваться сразу. При установке Android попросит разрешить установку из неизвестного источника — это стандартное предупреждение для приложений не из магазина.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Doi правда бесплатный?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Скачивание и рисование в Doi бесплатны — чтобы попробовать, ничего платить не нужно." } },
+      { "@type": "Question", "name": "У меня нет RuStore. Как установить?", "acceptedAnswer": { "@type": "Answer", "text": "Есть прямая ссылка на APK. Android попросит разрешить установку из неизвестного источника — это обычное предупреждение для приложений не из магазина." } },
+      { "@type": "Question", "name": "Есть версия для iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Сейчас Doi — приложение для Android." } },
+      { "@type": "Question", "name": "Куда деваются готовые картины?", "acceptedAnswer": { "@type": "Answer", "text": "В виртуальную галерею внутри приложения. Любую работу можно дополнительно сохранить на устройство." } }
+    ]
+  }
+  </script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <span>© 2026 Doi · приложение для Android</span>
+    <span>Почта: <a href="mailto:malik.gazetdinot@gmail.com">malik.gazetdinot@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="sticky" role="region" aria-label="Скачать Doi">
+  <a class="btn" href="https://www.rustore.ru/catalog/app/com.malik.apphome" target="_blank" rel="noopener" onclick="ym(113392355, 'reachGoal', 'download_app'); return true;">
+    Скачать Doi бесплатно
+  </a>
+  <span class="sticky__note">Android · RuStore</span>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+  // Тень у шапки при прокрутке
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (header) { header.classList.toggle('is-stuck', window.scrollY > 8); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Мобильная кнопка: появляется после первого экрана, прячется у финального CTA
+  var sticky = document.querySelector('.sticky');
+  var hero = document.querySelector('.hero');
+  var finalCta = document.querySelector('.final');
+  if (sticky) {
+    var toggle = function () {
+      var pastHero = hero ? hero.getBoundingClientRect().bottom < 80 : window.scrollY > 600;
+      var finalVisible = finalCta ? finalCta.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+      sticky.classList.toggle('is-visible', pastHero && !finalVisible);
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    window.addEventListener('resize', toggle);
+    toggle();
+  }
+
+  // Микроконверсия: открытие вопроса.
+  // ВНИМАНИЕ: это засчитается, только если в Метрике создана JS-цель с идентификатором faq_open.
+  // Если цели нет — вызов просто ничего не делает и ошибок не даёт.
+  function goal(name) {
+    try { if (typeof ym === 'function') { ym(113392355, 'reachGoal', name); } } catch (e) {}
+  }
+  var answers = document.querySelectorAll('.faq details');
+  for (var i = 0; i < answers.length; i++) {
+    answers[i].addEventListener('toggle', function () {
+      if (this.open) { goal('faq_open'); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
